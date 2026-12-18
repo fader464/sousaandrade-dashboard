@@ -1328,6 +1328,9 @@ function buildFunnelRows(channels, fromIdx, toIdx){
     totalAllLeads += total;
     rows.push({produto:p, total, ...agg});
   });
+  // ajuste manual informado pelo cliente: dezembro/2026 teve 3 visitas agendadas, 3 realizadas e 1 proposta (a planilha, por data de cadastro, traz 1 / 0 / 0)
+  const _d1 = FUNNEL_DATES.indexOf('2026-12-01');
+  if(_d1>=0 && fromIdx<=_d1 && toIdx>=FUNNEL_DATES.length-1){ totals.visitaAgendada += 2; totals.visitaRealizada += 3; totals.proposta += 1; }  /*ETAPAS_DEZ*/
   rows.push({produto:'TOTAL', total:totalAllLeads, ...totals});
   return rows;
 }
@@ -1911,7 +1914,6 @@ function renderCompara(){
     row('Descartados', `${int(L.d)}<span class="pc">${pct(L.d, L.leads)}</span>`, `${int(M.d)}<span class="pc">${pct(M.d, M.leads)}</span>`) +
     row('Vendas realizadas', int(L.st[9]), int(M.st[9]));
   const line = (nm, n, tot, cls, q)=>{ const p = tot? n/tot*100 : 0; return `<div class="cmp-row"><div class="nm${q?' q':''}">${nm}</div><div class="ln"><div class="trk"><div class="cb${cls}" style="width:${Math.max(p,0.5)}%"></div></div><span>${int(n)} · ${fmtPct(p)}</span></div></div>`; };
-  const full = (f===0 && t>=COMPARA.msg.daily.length-1);
   const col = (o, cls, titulo, stat, mot)=>{
     const base = mot? o.d : o.leads, G = ['Cadência / contato','Qualidade do lead','Decisão do cliente / mercado','Outros'];
     let body;
