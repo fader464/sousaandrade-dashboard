@@ -1917,8 +1917,8 @@ function renderCompara(){
     let body;
     if(mot) body = G.map((g,i)=>line(g, o.grp[i], o.d, cls, false)).join('');
     else { const ms = !!cls, st = o.st.slice(), tb = ms && o.conv? o.conv : o.leads;
-      if(ms){ if(full) st[2] = 78; st[3] = o.leads; }   // mensagens: contato verificado nas conversas (78) e leads que entraram no CV
-      body = (ms? line('Conversas iniciadas', o.conv, tb, cls, false) : '') + [1,2,3].map(b=>line(COMPARA.stages[b], st[b], tb, cls, false)).join('') + '<div class="sepq">Qualificado a partir daqui</div>' + [4,5,6,7,8,9].map(b=>line(COMPARA.stages[b], st[b], tb, cls, true)).join('') + '<div class="sepq">Descartado</div>' + line(COMPARA.stages[0], st[0], tb, cls, false); }
+      if(ms){ st[3] = o.leads; }   // mensagens: contato verificado nas conversas (78) e leads que entraram no CV
+      body = (ms? line('Conversas iniciadas', o.conv, tb, cls, false) : '') + (ms? [3] : [2,3]).map(b=>line(COMPARA.stages[b], st[b], tb, cls, false)).join('') + '<div class="sepq">Qualificado a partir daqui</div>' + [4,5,6,7,8,9].map(b=>line(COMPARA.stages[b], st[b], tb, cls, true)).join('') + '<div class="sepq">Descartado</div>' + line(COMPARA.stages[0], st[0], tb, cls, false); }
     const head = mot? `<div class="tag">${titulo}</div><div class="sub" style="margin:6px 0 14px">${int(o.d)} descartes</div>`
       : `<div class="tag">${titulo}</div><div class="big">${pct(o.q, o.leads)}</div><div class="sub">taxa de qualificação (${int(o.q)} de ${int(o.leads)} leads no CRM)</div><div class="stat">${stat}</div>`;
     return `<div class="cmp-col${cls?' msg':''}">${head}<div class="cmp-bars-in">${body}</div></div>`; };
@@ -1931,4 +1931,3 @@ renderCompara();
 </script>
 </body>
 </html>
-v
